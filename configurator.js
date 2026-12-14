@@ -60,13 +60,11 @@
       vmOff(N('X ', 0, -1, 1, 0.01)), vmOff(N('Y ', 0, -1, 1, 0.01)), vmOff(N('Z ', 0, -1, 1, 0.01)), vmOff(N('Scale ', 1, 0.3, 1.5, 0.01))] },
     { name: 'Predictions', cat: 'VISUAL', desc: 'Trajectory and landing spot of what you throw or shoot', s: [
       B('Through walls', false), B('Landing marker', true)] },
-    { name: 'RainAtmosphere', cat: 'VISUAL', desc: 'Client-side rain everywhere, only you see it', s: [
-      N('Intensity', 1, 0.1, 1, 0.05), B('Storm sky', false)] },
-    { name: 'SnowAtmosphere', cat: 'VISUAL', desc: 'Client-side snowfall everywhere, only you see it', s: [N('Intensity', 1, 0.1, 1, 0.05)] },
     { name: 'ItemPhysics', cat: 'VISUAL', desc: 'Dropped items lie flat on the ground instead of spinning', s: [B('Blocks stand still', true)] },
     { name: 'CrystalOptimizer', cat: 'VISUAL', desc: 'Crystals vanish instantly when you hit them', s: [
       B('Instant break', true), B('Static (no spin/bob)', false), B('Hide base', false), B('Hide beam', false),
       N('Size', 1, 0.2, 2, 0.05, 'x')] },
+    { name: 'MotionBlur', cat: 'VISUAL', desc: 'Soft trail when the camera moves', s: [N('Strength', 0.5, 0.1, 0.9, 0.05)] },
     // Misc
     { name: 'AutoRespawn', cat: 'MISC', desc: 'Respawns right after death', s: [N('Delay', 0, 0, 3, 0.1, 's')] },
     { name: 'DeathCoords', cat: 'MISC', on: true, desc: 'Writes where you died into chat', s: [] },
