@@ -24,10 +24,6 @@
     { name: 'ClickPearl', cat: 'COMBAT', desc: 'Middle click throws a pearl from the hotbar', s: [
       M('Trigger', 'Pick block (MMB)', ['Pick block (MMB)', 'Custom key']),
       K('Pearl key', -1, is('Trigger', 'Custom key'))] },
-    { name: 'AnchorHelper', cat: 'COMBAT', desc: 'Auto-detonates anchor after you charge it', s: [
-      N('Delay', 0, 0, 5, 1, ' ticks'), B('Switch to anchor', true)] },
-    { name: 'TotemMacro', cat: 'COMBAT', desc: 'Grab a totem into offhand on key press', s: [
-      K('Totem key', -1), M('Source', 'Inventory', ['Inventory', 'Hotbar only'])] },
     // Movement
     { name: 'Sprint', cat: 'MOVEMENT', desc: 'Keeps you sprinting while walking forward', s: [] },
     { name: 'AutoWalk', cat: 'MOVEMENT', desc: 'Holds the forward key for you', s: [] },
