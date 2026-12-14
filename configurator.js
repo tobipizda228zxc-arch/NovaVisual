@@ -121,7 +121,7 @@
       N('Max bread price', 500, 10, 30000, 10, ' coins', on('Buy bread on /market'))] },
     // Client
     { name: 'Menu', cat: 'CLIENT', fixed: true, desc: 'Look of this menu. Open key is in Controls', s: [
-      M('Accent', 'Mono', ['Mono', 'Blue', 'Mint', 'Amber', 'Rose']), M('Font', 'Montserrat', ['Montserrat', 'Minecraft']),
+      M('Accent', 'Mono', ['Mono', 'Mint', 'Amber', 'Rose']), M('Font', 'Montserrat', ['Montserrat', 'Minecraft']),
       B('Blur background', true), B('Descriptions', true)] },
     { name: 'Notifications', cat: 'HUD', on: true, desc: 'Pop-up when a module is toggled by its bind', s: [N('Duration', 1.5, 0.5, 5, 0.1, 's')] },
   ];
@@ -129,7 +129,7 @@
   MODULES.forEach(m => { if (!m.fixed) m.s.push(K('Bind', -1)); });
 
   const CATS = [['COMBAT', 'Combat'], ['MOVEMENT', 'Movement'], ['RENDER', 'Render'], ['HUD', 'HUD'], ['AUTO', 'Auto'], ['PLAYER', 'Player'], ['CLIENT', 'Client']];
-  const ACCENTS = { Blue: '#5b8cff', Mint: '#3ddc97', Amber: '#ffb547', Rose: '#ff5c7a', Mono: '#ffffff' };
+  const ACCENTS = { Mint: '#3ddc97', Amber: '#ffb547', Rose: '#ff5c7a', Mono: '#ffffff' };
 
   // ---------------------------------------------------------------- keys (browser code -> GLFW)
   const GLFW = { Space: 32, Quote: 39, Comma: 44, Minus: 45, Period: 46, Slash: 47, Semicolon: 59, Equal: 61,
