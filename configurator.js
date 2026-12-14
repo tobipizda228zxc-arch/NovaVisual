@@ -1,0 +1,435 @@
+/* Nova Visual configurator: the in-game menu, rebuilt for the browser.
+   Module names, settings, defaults and ranges match the mod's source (v1.0.0),
+   and the exported file uses the same format as .minecraft/config/clickgui.json. */
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- schema
+  // b: bool, n: number [min,max,step,suffix], m: mode [options], k: key (GLFW code, -1 = none)
+  const B = (name, def, vis) => ({ t: 'b', name, def, vis });
+  const N = (name, def, min, max, step, sfx = '', vis) => ({ t: 'n', name, def, min, max, step, sfx, vis });
+  const M = (name, def, opts, vis) => ({ t: 'm', name, def, opts, vis });
+  const K = (name, def, vis) => ({ t: 'k', name, def, vis });
+  const on = key => v => !!v[key];
+  const is = (key, val) => v => v[key] === val;
+
+  const bookPrice = name => N(name, 0, 0, 500000, 500, ' coins', on('Enchanted books'));
+  const minLvl = (name, def, max, parent) => N(name, def, 1, max, 1, '', on(parent));
+  const vmMain = s => Object.assign(s, { vis: is('Hand', 'Main hand') });
+  const vmOff = s => Object.assign(s, { vis: is('Hand', 'Off hand') });
+
+  const MODULES = [
+    // Combat
+    { name: 'FastBow', cat: 'COMBAT', desc: 'Releases the bow automatically after a short charge', s: [N('Charge', 3, 1, 20, 1, ' ticks')] },
+    { name: 'ClickPearl', cat: 'COMBAT', desc: 'Middle click throws a pearl from the hotbar', s: [
+      M('Trigger', 'Pick block (MMB)', ['Pick block (MMB)', 'Custom key']),
+      K('Pearl key', -1, is('Trigger', 'Custom key'))] },
+    { name: 'AnchorHelper', cat: 'COMBAT', desc: 'Auto-detonates anchor after you charge it', s: [
+      N('Delay', 0, 0, 5, 1, ' ticks'), B('Switch to anchor', true)] },
+    { name: 'TotemMacro', cat: 'COMBAT', desc: 'Grab a totem into offhand on key press', s: [
+      K('Totem key', -1), M('Source', 'Inventory', ['Inventory', 'Hotbar only'])] },
+    // Movement
+    { name: 'Sprint', cat: 'MOVEMENT', desc: 'Keeps you sprinting while walking forward', s: [] },
+    { name: 'AutoWalk', cat: 'MOVEMENT', desc: 'Holds the forward key for you', s: [] },
+    { name: 'Parkour', cat: 'MOVEMENT', desc: 'Jumps automatically at the edge of a block', s: [N('Edge distance', 0.001, 0.001, 0.3, 0.001)] },
+    // Visual
+    { name: 'HUD', cat: 'VISUAL', on: true, desc: 'Watermark, active module list and coordinates', s: [
+      B('Watermark', true), B('FPS', true, on('Watermark')), B('Module list', true), B('Coordinates', true),
+      B('Bind list', true), B('Market prices', true), B('Potion effects', true),
+      B('Hide vanilla effects', true, on('Potion effects'))] },
+    { name: 'Fullbright', cat: 'VISUAL', desc: 'See clearly in caves and at night', s: [
+      M('Mode', 'Gamma', ['Gamma', 'Night vision']), N('Brightness', 10, 1, 20, 0.5, '', is('Mode', 'Gamma'))] },
+    { name: 'Zoom', cat: 'VISUAL', on: true, desc: 'Hold a key to zoom in like a spyglass', s: [
+      K('Zoom key', 67), N('Factor', 4, 1.5, 10, 0.5, 'x'), B('Smooth', true), B('Cinematic camera', true)] },
+    { name: 'Removals', cat: 'VISUAL', desc: 'Hides fire, fog, pumpkin, totem pop, boss bar and more', s: [
+      B('Hurt camera', true), B('Fire overlay', true), B('Water overlay', false), B('Pumpkin', true), B('Vignette', false),
+      B('Bad effects', true), B('Boss bar', false), B('Scoreboard', false), B('Weather', false), B('Fog', false),
+      B('Totem animation', true), B('Explosion particles', false), B('Portal overlay', true), B('Powder snow', true),
+      B('In-wall overlay', true), B('Camera clip', false)] },
+    { name: 'TargetHUD', cat: 'VISUAL', desc: 'Health card for the entity you are fighting', s: [B('3D model', true)] },
+    { name: 'TargetESP', cat: 'VISUAL', desc: 'Glowing effects around your target', s: [
+      M('Mode', 'Ring', ['Ring', 'Orbit', 'Box', 'Halo']), M('Color', 'Accent', ['Accent', 'Rainbow', 'Health']),
+      B('Through walls', true), N('Speed', 1, 0.3, 3, 0.1, 'x'),
+      N('Trail', 0.5, 0, 1, 0.05, '', v => v.Mode === 'Ring' || v.Mode === 'Orbit')] },
+    { name: 'SwingAnimation', cat: 'VISUAL', desc: 'Changes how your hand swings when hitting', s: [
+      M('Mode', 'Smooth', ['Vanilla', 'Smooth', 'Slide', 'Swipe', 'Chop', 'Punch', 'Spin']),
+      N('Strength', 1, 0.3, 2, 0.05, 'x'), N('Speed', 1, 0.3, 2, 0.05, 'x'), B('No equip dip', true)] },
+    { name: 'ViewModel', cat: 'VISUAL', desc: 'Position and size of each hand', s: [
+      M('Hand', 'Main hand', ['Main hand', 'Off hand']),
+      vmMain(N('X', 0, -1, 1, 0.01)), vmMain(N('Y', 0, -1, 1, 0.01)), vmMain(N('Z', 0, -1, 1, 0.01)), vmMain(N('Scale', 1, 0.3, 1.5, 0.01)),
+      vmOff(N('X ', 0, -1, 1, 0.01)), vmOff(N('Y ', 0, -1, 1, 0.01)), vmOff(N('Z ', 0, -1, 1, 0.01)), vmOff(N('Scale ', 1, 0.3, 1.5, 0.01))] },
+    { name: 'Predictions', cat: 'VISUAL', desc: 'Trajectory and landing spot of what you throw or shoot', s: [
+      B('Through walls', false), B('Landing marker', true)] },
+    { name: 'RainAtmosphere', cat: 'VISUAL', desc: 'Client-side rain everywhere, only you see it', s: [
+      N('Intensity', 1, 0.1, 1, 0.05), B('Storm sky', false)] },
+    { name: 'SnowAtmosphere', cat: 'VISUAL', desc: 'Client-side snowfall everywhere, only you see it', s: [N('Intensity', 1, 0.1, 1, 0.05)] },
+    { name: 'ItemPhysics', cat: 'VISUAL', desc: 'Dropped items lie flat on the ground instead of spinning', s: [B('Blocks stand still', true)] },
+    { name: 'CrystalOptimizer', cat: 'VISUAL', desc: 'Crystals vanish instantly when you hit them', s: [
+      B('Instant break', true), B('Static (no spin/bob)', false), B('Hide base', false), B('Hide beam', false),
+      N('Size', 1, 0.2, 2, 0.05, 'x')] },
+    // Misc
+    { name: 'AutoRespawn', cat: 'MISC', desc: 'Respawns right after death', s: [N('Delay', 0, 0, 3, 0.1, 's')] },
+    { name: 'DeathCoords', cat: 'MISC', on: true, desc: 'Writes where you died into chat', s: [] },
+    { name: 'AutoTrader', cat: 'MISC', desc: 'Buys chosen enchanted books from librarians and stores them', s: [
+      B('Select chests', false), B('Clear chests', false, on('Select chests')),
+      B('Mending', true), B('Protection', true), minLvl('Protection from', 3, 4, 'Protection'),
+      B('Efficiency', true), minLvl('Efficiency from', 4, 5, 'Efficiency'),
+      B('Unbreaking', false), minLvl('Unbreaking from', 3, 3, 'Unbreaking'),
+      B('Sharpness', false), minLvl('Sharpness from', 5, 5, 'Sharpness'),
+      B('Fortune', false), minLvl('Fortune from', 3, 3, 'Fortune'),
+      B('Silk Touch', false), B('Looting', false), minLvl('Looting from', 3, 3, 'Looting'),
+      B('Feather Falling', false), minLvl('Feather Falling from', 4, 4, 'Feather Falling'),
+      B('Power', false), minLvl('Power from', 5, 5, 'Power'),
+      N('Max price', 64, 1, 64, 1, ' em'), N('Search radius', 24, 8, 64, 1, 'm'),
+      B('Apples (farmers)', true), B('Golden carrots (farmers)', false),
+      M('Store loot', 'After each villager', ['After each villager', 'After N items']),
+      N('Store after', 16, 1, 256, 1, ' items', is('Store loot', 'After N items')),
+      M('When out of stock', 'Wait for restock', ['Wait for restock', 'Turn off']),
+      N('Restock time', 300, 30, 1800, 10, 's'), N('Stay in trade', 5, 0, 10, 0.5, 's'),
+      N('Click delay', 4, 2, 12, 1, ' ticks'), B('Stop when hurt', true), B('Forget villagers', false),
+      B('Buy on /market', false),
+      N('Market emeralds', 64, 1, 256, 1, '', on('Buy on /market')), N('Market books', 16, 1, 64, 1, '', on('Buy on /market')),
+      N('Max emerald price', 1000, 50, 30000, 50, ' coins', on('Buy on /market')),
+      N('Max book price', 500, 50, 30000, 50, ' coins', on('Buy on /market')),
+      N('Market spend limit', 100000, 1000, 1000000, 1000, ' coins', on('Buy on /market'))] },
+    { name: 'AutoSell', cat: 'MISC', desc: 'Lists loot on /market just under the cheapest price', s: [
+      B('Apples', true), N('Apple min price', 10, 1, 30000, 1, ' coins', on('Apples')),
+      B('Golden carrots', false), N('Carrot min price', 50, 1, 30000, 1, ' coins', on('Golden carrots')),
+      M('Undercut by', 'Percent', ['Coins', 'Percent']), N('Undercut', 5, 0, 5000, 1), N('Relist after', 30, 5, 240, 5, ' min'),
+      B('Enchanted books', false), bookPrice('Mending price'), bookPrice('Protection price'),
+      bookPrice('Efficiency price'), bookPrice('Other books price'), N('Click delay', 4, 2, 12, 1, ' ticks')] },
+    { name: 'AutoFarm', cat: 'MISC', desc: 'Beetroot farm with the gardener orb: grow, harvest, replant', s: [
+      B('Select points', false), M('Crop', 'Beetroot', ['Beetroot']), N('Farm radius', 6, 2, 16, 1, ' blocks'),
+      N('Orb cooldown', 30, 5, 120, 1, 's'), N('Keep seeds', 32, 8, 128, 8), N('Turn speed', 30, 5, 45, 1, '°'),
+      N('Click delay', 1, 0, 10, 1, ' ticks'), B('Stop when hurt', true)] },
+    { name: 'AutoBrew', cat: 'MISC', desc: 'Brews potions: crafts and buys the ingredients, stacks with /potion', s: [
+      B('Select chests', false), B('Clear chests', false, on('Select chests')),
+      ...['Strength', 'Swiftness', 'Fire Resistance', 'Healing', 'Regeneration', 'Night Vision', 'Invisibility',
+        'Water Breathing', 'Leaping', 'Slow Falling'].map(k => B(k, k === 'Strength')),
+      M('Version', 'Normal', ['Normal', 'Long', 'Strong II']), B('Splash', false), N('Amount of each', 9, 3, 192, 3),
+      N('Stands to use', 3, 1, 8, 1), N('Search radius', 16, 8, 48, 1, 'm'), B('Place own stands', true),
+      B('Stack with /potion', true), B('Buy on /market', true),
+      N('Max price per item', 1500, 10, 30000, 10, ' coins', on('Buy on /market')),
+      N('Market spend limit', 100000, 1000, 1000000, 1000, ' coins', on('Buy on /market')),
+      N('Click delay', 3, 1, 12, 1, ' ticks'), B('Stop when hurt', true)] },
+    { name: 'MarketSniper', cat: 'MISC', desc: 'Buys items on /market listed below your price (.snipe in chat)', s: [
+      N('Check every', 60, 10, 600, 5, 's'), N('Spend limit', 50000, 1000, 1000000, 1000, ' coins'), N('Click delay', 4, 2, 12, 1, ' ticks')] },
+    { name: 'ChatFilter', cat: 'MISC', desc: 'Hides server ads, stacks repeats, highlights your nick, adds the time', s: [
+      B('Hide server ads', true), B('Hide case wins', true), B('Hide duel results', true), B('Stack repeats', true),
+      B('Highlight my nick', true), B('Sound on mention', true, on('Highlight my nick')), B('Timestamps', true)] },
+    { name: 'AutoEat', cat: 'MISC', on: true, desc: 'Eats food from the inventory or buys bread on /market', s: [
+      N('Eat below', 14, 4, 19, 1, ' / 20'), B('Buy bread on /market', true),
+      N('Bread to buy', 16, 1, 64, 1, '', on('Buy bread on /market')),
+      N('Max bread price', 500, 10, 30000, 10, ' coins', on('Buy bread on /market'))] },
+    // Client
+    { name: 'Menu', cat: 'CLIENT', fixed: true, desc: 'Look of this menu. Open key is in Controls', s: [
+      M('Accent', 'Mono', ['Blue', 'Mint', 'Amber', 'Rose', 'Mono']), M('Font', 'Montserrat', ['Montserrat', 'Minecraft']),
+      B('Blur background', true), B('Descriptions', true)] },
+    { name: 'Notifications', cat: 'CLIENT', on: true, desc: 'Pop-up when a module is toggled by its bind', s: [N('Duration', 1.5, 0.5, 5, 0.1, 's')] },
+  ];
+  // every module that can be switched also has a "Bind" key, saved last
+  MODULES.forEach(m => { if (!m.fixed) m.s.push(K('Bind', -1)); });
+
+  const CATS = [['COMBAT', 'Combat'], ['MOVEMENT', 'Movement'], ['VISUAL', 'Visual'], ['MISC', 'Misc'], ['CLIENT', 'Client']];
+  const ACCENTS = { Blue: '#5b8cff', Mint: '#3ddc97', Amber: '#ffb547', Rose: '#ff5c7a', Mono: '#e6e7eb' };
+
+  // ---------------------------------------------------------------- keys (browser code -> GLFW)
+  const GLFW = { Space: 32, Quote: 39, Comma: 44, Minus: 45, Period: 46, Slash: 47, Semicolon: 59, Equal: 61,
+    BracketLeft: 91, Backslash: 92, BracketRight: 93, Backquote: 96, Enter: 257, Tab: 258, Backspace: 259,
+    Insert: 260, Delete: 261, ArrowRight: 262, ArrowLeft: 263, ArrowDown: 264, ArrowUp: 265, PageUp: 266,
+    PageDown: 267, Home: 268, End: 269, CapsLock: 280, ShiftLeft: 340, ControlLeft: 341, AltLeft: 342,
+    ShiftRight: 344, ControlRight: 345, AltRight: 346, NumpadDecimal: 330, NumpadDivide: 331, NumpadMultiply: 332,
+    NumpadSubtract: 333, NumpadAdd: 334, NumpadEnter: 335 };
+  for (let i = 0; i < 26; i++) GLFW['Key' + String.fromCharCode(65 + i)] = 65 + i;
+  for (let i = 0; i < 10; i++) { GLFW['Digit' + i] = 48 + i; GLFW['Numpad' + i] = 320 + i; }
+  for (let i = 1; i <= 12; i++) GLFW['F' + i] = 289 + i;
+  const KEYNAME = {};
+  // names as Minecraft shows them in Controls
+  const NICE = { Space: 'Space', Quote: "'", Comma: ',', Minus: '-', Period: '.', Slash: '/', Semicolon: ';', Equal: '=',
+    BracketLeft: '[', Backslash: '\\', BracketRight: ']', Backquote: '`', Enter: 'Enter', Tab: 'Tab', Backspace: 'Backspace',
+    Insert: 'Insert', Delete: 'Delete', ArrowRight: 'Right Arrow', ArrowLeft: 'Left Arrow', ArrowDown: 'Down Arrow',
+    ArrowUp: 'Up Arrow', PageUp: 'Page Up', PageDown: 'Page Down', Home: 'Home', End: 'End', CapsLock: 'Caps Lock',
+    ShiftLeft: 'Left Shift', ControlLeft: 'Left Control', AltLeft: 'Left Alt', ShiftRight: 'Right Shift',
+    ControlRight: 'Right Control', AltRight: 'Right Alt', NumpadDecimal: 'Keypad .', NumpadDivide: 'Keypad /',
+    NumpadMultiply: 'Keypad *', NumpadSubtract: 'Keypad -', NumpadAdd: 'Keypad +', NumpadEnter: 'Keypad Enter' };
+  Object.entries(GLFW).forEach(([code, v]) => {
+    KEYNAME[v] = NICE[code] || code.replace(/^Key|^Digit/, '').replace(/^Numpad(\d)$/, 'Keypad $1');
+  });
+  const keyName = v => v === -1 || v == null ? 'None' : (KEYNAME[v] || 'Key ' + v);
+
+  // ---------------------------------------------------------------- state
+  const STORE = 'novavisual-config-v1';
+  let state, category = 'MOVEMENT', search = '', listening = null, openDrop = null;
+  const expanded = new Set();
+
+  function defaults() {
+    const st = {};
+    MODULES.forEach(m => {
+      const v = {};
+      m.s.forEach(s => { v[s.name] = s.def; });
+      st[m.name] = { enabled: !!m.on, v };
+    });
+    return st;
+  }
+  function snap(s, x) {
+    x = Number(x);
+    if (!isFinite(x)) return s.def;
+    x = Math.round(x / s.step) * s.step;
+    x = Math.max(s.min, Math.min(s.max, x));
+    return +x.toFixed(6);
+  }
+  function apply(json) {
+    const mods = json && json.modules;
+    if (!mods || typeof mods !== 'object') throw new Error('no modules');
+    if (mods.ClickGUI && !mods.Menu) mods.Menu = mods.ClickGUI;
+    MODULES.forEach(m => {
+      const o = mods[m.name]; if (!o) return;
+      const cur = state[m.name];
+      if (typeof o.enabled === 'boolean' && !m.fixed) cur.enabled = o.enabled;
+      const set = o.settings || {};
+      m.s.forEach(s => {
+        if (!(s.name in set)) return;
+        const e = set[s.name];
+        if (s.t === 'b' && typeof e === 'boolean') cur.v[s.name] = e;
+        else if (s.t === 'n' && typeof e === 'number') cur.v[s.name] = snap(s, e);
+        else if (s.t === 'm' && s.opts.includes(e)) cur.v[s.name] = e;
+        else if (s.t === 'k' && Number.isInteger(e)) cur.v[s.name] = e;
+      });
+    });
+  }
+  function exportJson() {
+    const modules = {};
+    MODULES.forEach(m => {
+      const cur = state[m.name], settings = {};
+      m.s.forEach(s => { settings[s.name] = cur.v[s.name]; });
+      modules[m.name] = { enabled: m.fixed ? false : cur.enabled, settings };
+    });
+    return JSON.stringify({ modules }, null, 2);
+  }
+  function save() { try { localStorage.setItem(STORE, exportJson()); } catch (e) {} }
+  function load() {
+    state = defaults();
+    try { const raw = localStorage.getItem(STORE); if (raw) apply(JSON.parse(raw)); } catch (e) {}
+  }
+
+  // ---------------------------------------------------------------- render
+  const root = document.getElementById('nv');
+  const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function build() {
+    root.innerHTML = '';
+    const head = h('div', 'nv-head');
+    head.append(h('i', 'nv-logo'), h('span', 'nv-title', 'Nova Visual'), h('span', 'nv-ver', '1.21.11'), h('span', 'sp'));
+    const cos = h('button', 'nv-pill', 'Cosmetics'), hud = h('button', 'nv-pill', 'Edit HUD');
+    cos.onclick = hud.onclick = () => toast('Эта часть настраивается в игре');
+    const sf = h('label', 'nv-pill nv-search'), inp = h('input');
+    inp.placeholder = 'Search'; inp.value = search;
+    inp.oninput = () => { search = inp.value; renderMain(); renderSide(); };
+    sf.oncontextmenu = e => { e.preventDefault(); inp.value = search = ''; renderMain(); renderSide(); };
+    sf.append(inp);
+    head.append(cos, hud, sf);
+
+    const side = h('div', 'nv-side'); side.id = 'nvSide';
+    const main = h('div', 'nv-main');
+    const ttl = h('div', 'nv-ttl'); ttl.id = 'nvTtl';
+    const list = h('div', 'nv-list'); list.id = 'nvList';
+    main.append(ttl, list);
+    const t = h('div', 'nv-toast'); t.id = 'nvToast';
+    root.append(head, side, main, t);
+    renderSide(); renderMain(); look();
+  }
+
+  function look() {
+    const menu = state.Menu.v;
+    const hex = ACCENTS[menu.Accent] || ACCENTS.Blue;
+    root.style.setProperty('--accent', hex);
+    root.style.setProperty('--accent-rgb', [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16)).join(','));
+    root.classList.toggle('nodesc', !menu.Descriptions);
+    root.classList.toggle('mcfont', menu.Font === 'Minecraft');
+    root.classList.toggle('mono', menu.Accent === 'Mono');
+  }
+
+  function renderSide() {
+    const side = document.getElementById('nvSide');
+    side.innerHTML = '';
+    side.append(h('div', 'cap', 'Categories'));
+    CATS.forEach(([id, title]) => {
+      const row = h('div', 'nv-cat' + (!search && id === category ? ' sel' : ''), title);
+      if (id !== 'CLIENT') {
+        const n = MODULES.filter(m => m.cat === id && state[m.name].enabled).length;
+        if (n) row.append(h('span', 'cnt', String(n)));
+      }
+      row.onclick = () => { category = id; search = ''; openDrop = null; build(); };
+      side.append(row);
+    });
+    const help = h('div', 'nv-help');
+    [['LMB', 'toggle'], ['RMB', 'settings']].forEach(([k, t]) => {
+      const s = h('span'); s.append(h('b', null, k), document.createTextNode(t)); help.append(s);
+    });
+    side.append(help);
+  }
+
+  function visibleModules() {
+    if (!search) return MODULES.filter(m => m.cat === category);
+    const q = search.toLowerCase();
+    return MODULES.filter(m => m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q));
+  }
+
+  function renderMain() {
+    const mods = visibleModules();
+    const ttl = document.getElementById('nvTtl');
+    ttl.innerHTML = '';
+    ttl.append(document.createTextNode(search ? 'Search' : CATS.find(c => c[0] === category)[1]),
+      h('i', null, mods.length + (mods.length === 1 ? ' module' : ' modules')));
+    const list = document.getElementById('nvList');
+    const scroll = list.scrollTop;
+    list.innerHTML = '';
+    if (!mods.length) list.append(h('div', 'nv-empty', 'Nothing matches "' + search + '"'));
+    mods.forEach(m => list.append(card(m)));
+    list.scrollTop = scroll;
+  }
+
+  function card(m) {
+    const cur = state[m.name];
+    const sets = m.s.filter(s => !s.vis || s.vis(cur.v));
+    const c = h('div', 'nv-card' + (cur.enabled ? ' on' : '') + (expanded.has(m.name) && sets.length ? ' exp' : ''));
+    const head = h('div', 'nv-ch');
+    const nm = h('div', 'nv-nm'); nm.append(h('b', null, m.name), h('small', null, m.desc));
+    head.append(nm);
+    if (sets.length) {
+      const plus = h('span', 'nv-plus');
+      plus.onclick = e => { e.stopPropagation(); toggleExp(m); };
+      head.append(plus);
+    }
+    if (!m.fixed) head.append(h('span', 'nv-sw'));
+    head.onclick = () => {
+      if (!m.fixed) { cur.enabled = !cur.enabled; changed(false); }
+      else toggleExp(m);
+    };
+    head.oncontextmenu = e => { e.preventDefault(); if (sets.length) toggleExp(m); };
+    c.append(head);
+    if (expanded.has(m.name) && sets.length) {
+      const box = h('div', 'nv-set');
+      sets.forEach(s => box.append(setting(m, s)));
+      c.append(box);
+    }
+    return c;
+  }
+
+  function toggleExp(m) { expanded.has(m.name) ? expanded.delete(m.name) : expanded.add(m.name); openDrop = null; renderMain(); }
+
+  function changed(lookToo) { save(); if (lookToo) look(); renderMain(); renderSide(); }
+
+  function fmt(s, x) {
+    const d = s.step >= 1 ? 0 : Math.min(3, Math.max(1, (String(s.step).split('.')[1] || '').length));
+    return (d ? x.toFixed(d) : String(Math.round(x))) + s.sfx;
+  }
+
+  function setting(m, s) {
+    const v = state[m.name].v;
+    const row = h('div', 'nv-row');
+    row.append(h('span', null, s.name.trim()));
+    if (s.t === 'b') {
+      row.classList.add('bool');
+      row.append(h('span', 'nv-bsw' + (v[s.name] ? ' on' : '')));
+      row.onclick = () => { v[s.name] = !v[s.name]; changed(m.name === 'Menu'); };
+    } else if (s.t === 'n') {
+      row.classList.add('num');
+      const val = h('span', 'v', fmt(s, v[s.name]));
+      const track = h('div', 'nv-track'), fill = h('div', 'nv-fill'), knob = h('div', 'nv-knob');
+      track.append(fill, knob);
+      row.append(val, track);
+      const paint = () => {
+        const p = (v[s.name] - s.min) / (s.max - s.min) * 100;
+        fill.style.width = p + '%'; knob.style.left = p + '%'; val.textContent = fmt(s, v[s.name]);
+      };
+      paint();
+      row.onpointerdown = e => {
+        e.preventDefault();
+        row.classList.add('drag');
+        const move = ev => {
+          const r = track.getBoundingClientRect();
+          v[s.name] = snap(s, s.min + Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * (s.max - s.min));
+          paint();
+        };
+        const up = () => { row.classList.remove('drag'); removeEventListener('pointermove', move); removeEventListener('pointerup', up); changed(false); };
+        move(e); addEventListener('pointermove', move); addEventListener('pointerup', up);
+      };
+    } else if (s.t === 'm') {
+      const key = m.name + '/' + s.name, open = openDrop === key;
+      const dd = h('div', 'nv-dd' + (open ? ' open' : ''));
+      const f = h('div', 'nv-ddf'); f.append(h('span', null, v[s.name]), h('i'));
+      dd.append(f);
+      row.append(dd);
+      row.style.flexWrap = 'wrap';
+      f.onclick = () => { openDrop = open ? null : key; renderMain(); };
+      if (open) {
+        const wrap = h('div', 'nv-optwrap open'), opts = h('div', 'nv-opts');
+        s.opts.forEach(o => {
+          const it = h('div', 'nv-opt' + (o === v[s.name] ? ' sel' : ''), o);
+          it.onclick = () => { v[s.name] = o; openDrop = null; changed(m.name === 'Menu'); };
+          opts.append(it);
+        });
+        wrap.append(opts); row.append(wrap);
+      }
+    } else if (s.t === 'k') {
+      const isL = listening && listening.m === m.name && listening.s === s.name;
+      const k = h('div', 'nv-key' + (isL ? ' listen' : v[s.name] === -1 ? ' none' : ''), isL ? 'Press a key…' : keyName(v[s.name]));
+      k.onclick = () => { listening = isL ? null : { m: m.name, s: s.name }; renderMain(); };
+      k.oncontextmenu = e => { e.preventDefault(); v[s.name] = -1; listening = null; changed(false); };
+      row.append(k);
+    }
+    return row;
+  }
+
+  addEventListener('keydown', e => {
+    if (!listening) return;
+    e.preventDefault();
+    const v = state[listening.m].v;
+    if (e.code === 'Escape' || e.code === 'Delete' || e.code === 'Backspace') v[listening.s] = -1;
+    else if (GLFW[e.code] != null) v[listening.s] = GLFW[e.code];
+    else { toast('Эту клавишу игра не поддерживает'); return; }
+    listening = null; changed(false);
+  });
+
+  let toastTimer;
+  function toast(text) {
+    const t = document.getElementById('nvToast');
+    t.textContent = text; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  // ---------------------------------------------------------------- fit to width
+  const stage = document.getElementById('cfgStage'), scaler = document.getElementById('cfgScale');
+  function fit() {
+    const s = Math.min(1, stage.clientWidth / 940);
+    scaler.style.transform = 'translateX(-50%) scale(' + s + ')';
+    stage.style.height = 600 * s + 'px';
+  }
+  addEventListener('resize', fit);
+
+  // ---------------------------------------------------------------- buttons
+  document.getElementById('cfgExport').onclick = () => {
+    const blob = new Blob([exportJson()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'clickgui.json';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('Конфиг скачан: clickgui.json');
+  };
+  document.getElementById('cfgFile').onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    file.text().then(text => {
+      try { apply(JSON.parse(text)); save(); build(); toast('Конфиг загружен'); }
+      catch (err) { toast('Это не конфиг Nova Visual'); }
+      e.target.value = '';
+    });
+  };
+  document.getElementById('cfgReset').onclick = () => {
+    state = defaults(); expanded.clear(); openDrop = null; save(); build(); toast('Настройки сброшены');
+  };
+
+  load();
+  build();
+  fit();
+})();
