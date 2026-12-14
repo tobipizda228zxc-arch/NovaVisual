@@ -1,6 +1,6 @@
 /* Nova Visual configurator: the in-game menu, rebuilt for the browser.
    Module names, settings, defaults and ranges match the mod's source (v1.0.0),
-   and the exported file uses the same format as .minecraft/config/clickgui.json. */
+   and the exported file uses the same format as .minecraft/config/NovaVisual/config.nova (JSON inside). */
 (function () {
   'use strict';
 
@@ -410,12 +410,12 @@
 
   // ---------------------------------------------------------------- buttons
   document.getElementById('cfgExport').onclick = () => {
-    const blob = new Blob([exportJson()], { type: 'application/json' });
+    const blob = new Blob([exportJson()], { type: 'application/octet-stream' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'clickgui.json';
+    a.href = URL.createObjectURL(blob); a.download = 'config.nova';
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast('Конфиг скачан: clickgui.json');
+    toast('Конфиг скачан: config.nova');
   };
   document.getElementById('cfgFile').onchange = e => {
     const file = e.target.files[0]; if (!file) return;
