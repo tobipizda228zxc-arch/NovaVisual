@@ -145,6 +145,39 @@
   .cfg-bar .btn.ghost:hover{color:#fff}
   .cfg-hint{flex-basis:100%;margin:6px 0 0;color:var(--muted);font-size:14px}
   @media (max-width:960px){.hero-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:28px}}
+  /* motion */
+  :root{--ease:cubic-bezier(.2,.8,.2,1)}
+  @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .hero > div > *{animation:up .9s var(--ease) both}
+  .hero > div > :nth-child(1){animation-delay:.05s}
+  .hero > div > :nth-child(2){animation-delay:.15s}
+  .hero > div > :nth-child(3){animation-delay:.27s}
+  .hero > div > :nth-child(4){animation-delay:.37s}
+  .hero > div > :nth-child(5){animation-delay:.47s}
+  header{animation:fade .8s ease both}
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+  .rv.in{opacity:1;transform:none}
+  .mod.show{animation:up .45s var(--ease) both}
+  .btn{transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  nav a:not(.cta){position:relative}
+  nav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+  nav a:not(.cta):hover::after{transform:scaleX(1);transform-origin:left}
+  .logo i{transition:transform .5s var(--ease)}
+  .logo:hover i{transform:rotate(90deg)}
+  .mod{transition:background .2s,padding-left .25s var(--ease)}
+  .mod:hover{padding-left:8px}
+  .tabs button{transition:background .25s,color .25s,border-color .25s,transform .2s var(--ease)}
+  .tabs button:active{transform:scale(.95)}
+  details .ans{overflow:hidden;transition:height .35s var(--ease)}
+  details .ans p{margin:0;padding:0 0 26px}
+  details .ans > :first-child{margin-top:-8px}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+  }
 </style>
 <link rel="stylesheet" href="configurator.css">
 </head>
@@ -212,47 +245,49 @@
     <div class="wrap">
       <div class="head">
         <div><div class="label">01 — Модули</div><h2>Всё, что нужно,<br>и ничего лишнего</h2></div>
-        <p>Пять категорий в одном меню. Меню открывается клавишей, её можно сменить в настройках управления.</p>
+        <p>Семь категорий в одном меню. Меню открывается клавишей, её можно сменить в настройках управления.</p>
       </div>
       <div class="tabs" id="tabs">
         <button class="active" data-f="all">Все<sup>30</sup></button>
-        <button data-f="visual">Visual<sup>12</sup></button>
-        <button data-f="combat">Combat<sup>4</sup></button>
+        <button data-f="combat">Combat<sup>5</sup></button>
         <button data-f="movement">Movement<sup>3</sup></button>
-        <button data-f="misc">Misc<sup>9</sup></button>
-        <button data-f="client">Client<sup>2</sup></button>
+        <button data-f="render">Render<sup>9</sup></button>
+        <button data-f="hud">HUD<sup>3</sup></button>
+        <button data-f="auto">Auto<sup>6</sup></button>
+        <button data-f="player">Player<sup>3</sup></button>
+        <button data-f="client">Client<sup>1</sup></button>
       </div>
       <div class="list" id="list">
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">Fullbright</span><span class="d">Светло в пещерах и ночью</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">HUD</span><span class="d">Ватермарка, список активных модулей и координаты</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">Zoom</span><span class="d">Приближение по зажатой клавише, как в подзорную трубу</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">ItemPhysics</span><span class="d">Выпавшие предметы лежат на земле, а не крутятся</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">Predictions</span><span class="d">Траектория и точка падения того, что вы бросаете или стреляете</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">Removals</span><span class="d">Убирает огонь, туман, тыкву, анимацию тотема, боссбар и другое</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">SwingAnimation</span><span class="d">Своя анимация взмаха рукой при ударе</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">ViewModel</span><span class="d">Положение и размер каждой руки</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">TargetHUD</span><span class="d">Карточка здоровья противника</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">TargetESP</span><span class="d">Светящиеся эффекты вокруг цели</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">CrystalOptimizer</span><span class="d">Кристаллы исчезают сразу после удара</span></div>
-        <div class="mod" data-c="visual"><span class="c">Visual</span><span class="n">MotionBlur</span><span class="d">Мягкий шлейф при повороте камеры</span></div>
+        <div class="mod" data-c="combat"><span class="c">Combat</span><span class="n">AnchorHelper</span><span class="d">Подрыв якоря возрождения сразу после зарядки</span></div>
+        <div class="mod" data-c="combat"><span class="c">Combat</span><span class="n">ClickPearl</span><span class="d">Бросок жемчуга средней кнопкой мыши</span></div>
         <div class="mod" data-c="combat"><span class="c">Combat</span><span class="n">FastBow</span><span class="d">Лук стреляет сам после короткого натяжения</span></div>
         <div class="mod" data-c="combat"><span class="c">Combat</span><span class="n">TotemMacro</span><span class="d">Тотем во вторую руку по нажатию клавиши</span></div>
-        <div class="mod" data-c="combat"><span class="c">Combat</span><span class="n">ClickPearl</span><span class="d">Бросок жемчуга средней кнопкой мыши</span></div>
-        <div class="mod" data-c="combat"><span class="c">Combat</span><span class="n">AnchorHelper</span><span class="d">Подрыв якоря возрождения сразу после зарядки</span></div>
+        <div class="mod" data-c="combat"><span class="c">Combat</span><span class="n">CrystalOptimizer</span><span class="d">Кристаллы исчезают сразу после удара</span></div>
         <div class="mod" data-c="movement"><span class="c">Movement</span><span class="n">Sprint</span><span class="d">Постоянный бег при движении вперёд</span></div>
         <div class="mod" data-c="movement"><span class="c">Movement</span><span class="n">AutoWalk</span><span class="d">Держит клавишу «вперёд» за вас</span></div>
         <div class="mod" data-c="movement"><span class="c">Movement</span><span class="n">Parkour</span><span class="d">Автопрыжок на краю блока</span></div>
-        <div class="mod" data-c="misc"><span class="c">Misc</span><span class="n">AutoFarm</span><span class="d">Ферма свёклы: растит, собирает, сажает заново</span></div>
-        <div class="mod" data-c="misc"><span class="c">Misc</span><span class="n">AutoBrew</span><span class="d">Варит зелья: крафтит и докупает ингредиенты</span></div>
-        <div class="mod" data-c="misc"><span class="c">Misc</span><span class="n">AutoEat</span><span class="d">Ест из инвентаря или покупает хлеб на /market</span></div>
-        <div class="mod" data-c="misc"><span class="c">Misc</span><span class="n">AutoSell</span><span class="d">Выставляет лут на /market чуть дешевле минимальной цены</span></div>
-        <div class="mod" data-c="misc"><span class="c">Misc</span><span class="n">MarketSniper</span><span class="d">Скупает предметы на /market ниже вашей цены</span></div>
-        <div class="mod" data-c="misc"><span class="c">Misc</span><span class="n">AutoTrader</span><span class="d">Покупает нужные книги у библиотекарей и складывает их</span></div>
-        <div class="mod" data-c="misc"><span class="c">Misc</span><span class="n">ChatFilter</span><span class="d">Скрывает рекламу, склеивает повторы, подсвечивает ник, добавляет время</span></div>
-        <div class="mod" data-c="misc"><span class="c">Misc</span><span class="n">DeathCoords</span><span class="d">Пишет в чат, где вы умерли</span></div>
-        <div class="mod" data-c="misc"><span class="c">Misc</span><span class="n">AutoRespawn</span><span class="d">Возрождение сразу после смерти</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">Fullbright</span><span class="d">Светло в пещерах и ночью</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">Zoom</span><span class="d">Приближение по зажатой клавише, как в подзорную трубу</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">Removals</span><span class="d">Убирает огонь, туман, тыкву, анимацию тотема, боссбар и другое</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">TargetESP</span><span class="d">Светящиеся эффекты вокруг цели</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">SwingAnimation</span><span class="d">Своя анимация взмаха рукой при ударе</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">ViewModel</span><span class="d">Положение и размер каждой руки</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">Predictions</span><span class="d">Траектория и точка падения того, что вы бросаете или стреляете</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">ItemPhysics</span><span class="d">Выпавшие предметы лежат на земле, а не крутятся</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">MotionBlur</span><span class="d">Размывает края экрана при повороте камеры, центр остаётся чётким</span></div>
+        <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">HUD</span><span class="d">Ватермарка, список активных модулей и координаты</span></div>
+        <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">TargetHUD</span><span class="d">Карточка здоровья противника</span></div>
+        <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">Notifications</span><span class="d">Уведомление, когда модуль переключён биндом</span></div>
+        <div class="mod" data-c="auto"><span class="c">Auto</span><span class="n">AutoEat</span><span class="d">Ест из инвентаря или покупает хлеб на /market</span></div>
+        <div class="mod" data-c="auto"><span class="c">Auto</span><span class="n">AutoFarm</span><span class="d">Ферма свёклы: растит, собирает, сажает заново</span></div>
+        <div class="mod" data-c="auto"><span class="c">Auto</span><span class="n">AutoBrew</span><span class="d">Варит зелья: крафтит и докупает ингредиенты</span></div>
+        <div class="mod" data-c="auto"><span class="c">Auto</span><span class="n">AutoTrader</span><span class="d">Покупает нужные книги у библиотекарей и складывает их</span></div>
+        <div class="mod" data-c="auto"><span class="c">Auto</span><span class="n">AutoSell</span><span class="d">Выставляет лут на /market чуть дешевле минимальной цены</span></div>
+        <div class="mod" data-c="auto"><span class="c">Auto</span><span class="n">MarketSniper</span><span class="d">Скупает предметы на /market ниже вашей цены</span></div>
+        <div class="mod" data-c="player"><span class="c">Player</span><span class="n">AutoRespawn</span><span class="d">Возрождение сразу после смерти</span></div>
+        <div class="mod" data-c="player"><span class="c">Player</span><span class="n">DeathCoords</span><span class="d">Пишет в чат, где вы умерли</span></div>
+        <div class="mod" data-c="player"><span class="c">Player</span><span class="n">ChatFilter</span><span class="d">Скрывает рекламу, склеивает повторы, подсвечивает ник, добавляет время</span></div>
         <div class="mod" data-c="client"><span class="c">Client</span><span class="n">Menu</span><span class="d">Внешний вид самого меню</span></div>
-        <div class="mod" data-c="client"><span class="c">Client</span><span class="n">Notifications</span><span class="d">Уведомление, когда модуль переключён биндом</span></div>
       </div>
     </div>
   </section>
@@ -342,7 +377,38 @@
     const b=e.target.closest('button'); if(!b) return;
     tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
     const f=b.dataset.f;
-    document.querySelectorAll('#list .mod').forEach(m=>{m.hidden=!(f==='all'||m.dataset.c===f)});
+    let i=0;
+    document.querySelectorAll('#list .mod').forEach(m=>{
+      const show=f==='all'||m.dataset.c===f;
+      m.hidden=!show; m.classList.remove('show');
+      if(show){ void m.offsetWidth; m.style.animationDelay=Math.min(i++,14)*25+'ms'; m.classList.add('show'); }
+    });
+  });
+
+  // reveal blocks as they scroll into view
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const groups=[['.head',0],['.tabs',0],['#list .mod',30],['.req div',70],['.step',90],['.faq details',50],['.cfg-stage',0],['.cfg-bar',0],['.final .wrap > *',90],['#commands .mod',30]];
+  const io=('IntersectionObserver' in window)&&!reduce ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px'}) : null;
+  groups.forEach(([sel,step])=>document.querySelectorAll(sel).forEach((el,i)=>{
+    if(!io||el.closest('.hero')) return;
+    el.classList.add('rv'); el.style.setProperty('--d',Math.min(i,10)*step+'ms'); io.observe(el);
+  }));
+
+  // FAQ answers slide open and closed
+  document.querySelectorAll('.faq details').forEach(d=>{
+    const s=d.querySelector('summary'); const body=document.createElement('div'); body.className='ans';
+    while(s.nextSibling) body.appendChild(s.nextSibling); d.appendChild(body);
+    s.addEventListener('click',e=>{
+      if(reduce) return; e.preventDefault();
+      clearTimeout(d._t);
+      if(d.open){
+        body.style.height=body.scrollHeight+'px'; body.offsetHeight; body.style.height='0px';
+        d._t=setTimeout(()=>{ d.open=false; body.style.height=''; },360);
+      } else {
+        d.open=true; const t=body.scrollHeight; body.style.height='0px'; body.offsetHeight; body.style.height=t+'px';
+        d._t=setTimeout(()=>{ body.style.height=''; },360);
+      }
+    });
   });
 </script>
 <script src="configurator.js"></script>
