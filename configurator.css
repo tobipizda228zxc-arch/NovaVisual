@@ -1,4 +1,4 @@
-/* A copy of the in-game Nova Visual menu (ClickGuiScreen), drawn at 2x of its 470x300 size. */
+/* A copy of the in-game Nova Visual menu (MenuScreen), drawn at 2x of its 470x300 size. */
 .cfg-stage{position:relative;width:100%}
 .cfg-scale{position:absolute;left:50%;top:0;width:940px;height:600px;transform-origin:top center}
 .nv{
