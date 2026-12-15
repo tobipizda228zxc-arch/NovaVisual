@@ -106,6 +106,12 @@
       B('Keep bow zoom', true)] },
     { name: 'HitColor', cat: 'RENDER', desc: 'Your own colour for the hurt flash', s: [
       M('Color', 'Accent', ['Accent', 'Purple', 'Cyan', 'Green', 'White', 'Orange', 'Red']), N('Opacity', 70, 10, 100, 5, '%')] },
+    { name: 'KillEffect', cat: 'RENDER', desc: 'Beam of light and a shock ring on kills', s: [
+      M('Style', 'Both', ['Beam', 'Ring', 'Both']), M('Color', 'Accent', ['Accent', 'Rainbow', 'White', 'Red', 'Gold']), B('Sparks', true), B('Mobs too', true)] },
+    { name: 'ChinaHat', cat: 'RENDER', desc: 'Glowing cone hat over your head', s: [
+      M('Color', 'Rainbow', ['Accent', 'Rainbow', 'White']), N('Size', 0.65, 0.4, 1.2, 0.05), N('Opacity', 45, 10, 90, 5, '%'), B('Spin', true), B('Other players', false)] },
+    { name: 'CustomFog', cat: 'RENDER', desc: 'Fog colour and distance', s: [
+      M('Color', 'Accent', ['Accent', 'Purple', 'Pink', 'Cyan', 'Orange', 'Rainbow']), N('Tint', 60, 0, 100, 5, '%'), N('Distance', 100, 20, 100, 5, '%')] },
     { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
       M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
     { name: 'Keystrokes', cat: 'HUD', desc: 'Shows the keys and mouse buttons you press, with CPS', s: [
