@@ -115,6 +115,9 @@
     { name: 'Ambience', cat: 'RENDER', desc: 'Fireflies, snow, embers or stars floating around you', s: [
       M('Mode', 'Fireflies', ['Fireflies', 'Snow', 'Embers', 'Stars']), M('Color', 'Auto', ['Auto', 'Accent', 'Rainbow', 'White']),
       N('Amount', 80, 10, 300, 10), N('Radius', 12, 4, 32, 1, ' blocks')] },
+    { name: 'Hitboxes', cat: 'RENDER', desc: 'Thin hitbox outlines with look direction', s: [
+      M('Targets', 'Players', ['Players', 'Mobs', 'All']), M('Color', 'Accent', ['Accent', 'Rainbow', 'White', 'Health']),
+      N('Range', 32, 8, 64, 4, ' blocks'), B('Look line', true), B('Fill', false)] },
     { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
       M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
     { name: 'Keystrokes', cat: 'HUD', desc: 'Shows the keys and mouse buttons you press, with CPS', s: [
@@ -129,6 +132,10 @@
     { name: 'Compass', cat: 'HUD', desc: 'Heading strip at the top of the screen', s: [B('Degrees', true)] },
     { name: 'ServerInfo', cat: 'HUD', desc: 'Server address, ping and players online', s: [
       B('Address', true), B('Ping', true), B('Players', true)] },
+    { name: 'PickupFeed', cat: 'HUD', desc: 'Shows items you pick up', s: [
+      N('Duration', 3, 1, 8, 0.5, 's'), N('Max lines', 5, 1, 10, 1)] },
+    { name: 'DurabilityAlert', cat: 'HUD', desc: 'Warns when armour or tools are about to break', s: [
+      N('Below', 10, 2, 40, 1, '%'), B('Hand items', true)] },
     { name: 'ItemCounter', cat: 'HUD', desc: 'Counts totems, apples, pearls and more', s: [
       M('Layout', 'Row', ['Row', 'Column']), B('Hide empty', true), B('Totems', true), B('Golden apples', true),
       B('Enchanted apples', true), B('Ender pearls', true), B('Arrows', true), B('End crystals', false),
