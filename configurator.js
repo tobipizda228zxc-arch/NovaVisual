@@ -118,6 +118,10 @@
     { name: 'Hitboxes', cat: 'RENDER', desc: 'Thin hitbox outlines with look direction', s: [
       M('Targets', 'Players', ['Players', 'Mobs', 'All']), M('Color', 'Accent', ['Accent', 'Rainbow', 'White', 'Health']),
       N('Range', 32, 8, 64, 4, ' blocks'), B('Look line', true), B('Fill', false)] },
+    { name: 'Weather', cat: 'RENDER', desc: 'Client-side clear sky, rain or thunderstorm', s: [
+      M('Weather', 'Clear', ['Clear', 'Rain', 'Thunder']), N('Strength', 100, 10, 100, 5, '%')] },
+    { name: 'Waypoints', cat: 'RENDER', desc: 'Beams with name and distance for your saved points (.wp)', s: [
+      B('Beam', true), N('Label size', 1, 0.5, 2, 0.1, 'x')] },
     { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
       M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
     { name: 'Keystrokes', cat: 'HUD', desc: 'Shows the keys and mouse buttons you press, with CPS', s: [
@@ -136,6 +140,8 @@
       N('Duration', 3, 1, 8, 0.5, 's'), N('Max lines', 5, 1, 10, 1)] },
     { name: 'DurabilityAlert', cat: 'HUD', desc: 'Warns when armour or tools are about to break', s: [
       N('Below', 10, 2, 40, 1, '%'), B('Hand items', true)] },
+    { name: 'LookAt', cat: 'HUD', desc: 'Shows the block or creature you are looking at', s: [
+      B('Blocks', true), B('Creatures', true), B('Position', false)] },
     { name: 'ItemCounter', cat: 'HUD', desc: 'Counts totems, apples, pearls and more', s: [
       M('Layout', 'Row', ['Row', 'Column']), B('Hide empty', true), B('Totems', true), B('Golden apples', true),
       B('Enchanted apples', true), B('Ender pearls', true), B('Arrows', true), B('End crystals', false),
