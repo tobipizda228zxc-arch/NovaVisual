@@ -127,6 +127,8 @@
     { name: 'BlockEffects', cat: 'RENDER', desc: 'Animation when you place or break blocks', s: [
       B('On break', true), B('On place', true), M('Color', 'Accent', ['Accent', 'Rainbow', 'White'])] },
     { name: 'BowCharge', cat: 'RENDER', desc: 'Bow and crossbow charge around the crosshair', s: [B('Full text', true)] },
+    { name: 'DamageDirection', cat: 'RENDER', desc: 'Arc pointing to where damage came from', s: [
+      M('Color', 'Red', ['Red', 'Orange', 'White']), N('Radius', 42, 20, 90, 2), N('Duration', 1.2, 0.4, 3, 0.1, 's')] },
     { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
       M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
     { name: 'Keystrokes', cat: 'HUD', desc: 'Shows the keys and mouse buttons you press, with CPS', s: [
