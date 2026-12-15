@@ -112,6 +112,9 @@
       M('Color', 'Rainbow', ['Accent', 'Rainbow', 'White']), N('Size', 0.65, 0.4, 1.2, 0.05), N('Opacity', 45, 10, 90, 5, '%'), B('Spin', true), B('Other players', false)] },
     { name: 'CustomFog', cat: 'RENDER', desc: 'Fog colour and distance', s: [
       M('Color', 'Accent', ['Accent', 'Purple', 'Pink', 'Cyan', 'Orange', 'Rainbow']), N('Tint', 60, 0, 100, 5, '%'), N('Distance', 100, 20, 100, 5, '%')] },
+    { name: 'Ambience', cat: 'RENDER', desc: 'Fireflies, snow, embers or stars floating around you', s: [
+      M('Mode', 'Fireflies', ['Fireflies', 'Snow', 'Embers', 'Stars']), M('Color', 'Auto', ['Auto', 'Accent', 'Rainbow', 'White']),
+      N('Amount', 80, 10, 300, 10), N('Radius', 12, 4, 32, 1, ' blocks')] },
     { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
       M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
     { name: 'Keystrokes', cat: 'HUD', desc: 'Shows the keys and mouse buttons you press, with CPS', s: [
@@ -121,6 +124,11 @@
       B('Play time', true), B('Kills', true), B('Deaths', true), B('Count mobs', false)] },
     { name: 'Clock', cat: 'HUD', desc: 'Real time and in-game time of day', s: [
       B('Real time', true), B('Seconds', false), B('Game time', true)] },
+    { name: 'SpeedGraph', cat: 'HUD', desc: 'Speed in blocks per second with a graph', s: [
+      B('Graph', true), B('km/h', false)] },
+    { name: 'Compass', cat: 'HUD', desc: 'Heading strip at the top of the screen', s: [B('Degrees', true)] },
+    { name: 'ServerInfo', cat: 'HUD', desc: 'Server address, ping and players online', s: [
+      B('Address', true), B('Ping', true), B('Players', true)] },
     { name: 'ItemCounter', cat: 'HUD', desc: 'Counts totems, apples, pearls and more', s: [
       M('Layout', 'Row', ['Row', 'Column']), B('Hide empty', true), B('Totems', true), B('Golden apples', true),
       B('Enchanted apples', true), B('Ender pearls', true), B('Arrows', true), B('End crystals', false),
