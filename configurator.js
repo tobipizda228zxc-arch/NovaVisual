@@ -87,10 +87,22 @@
     { name: 'TimeChanger', cat: 'RENDER', desc: 'Your own time of day: sunset, night or any hour', s: [
       M('Time', 'Sunset', ['Morning', 'Day', 'Sunset', 'Night', 'Custom']), N('Hour', 18, 0, 24, 0.25, 'h', is('Time', 'Custom')),
       N('Cycle speed', 0, 0, 20, 1, 'x')] },
+    { name: 'HitParticles', cat: 'RENDER', desc: 'Burst of glowing sparks where you hit', s: [
+      M('Color', 'Accent', ['Accent', 'Rainbow', 'White', 'Red']), N('Amount', 14, 4, 40, 1), N('Size', 1, 0.5, 2.5, 0.1, 'x'),
+      N('Duration', 0.8, 0.3, 2, 0.1, 's'), B('Gravity', true)] },
+    { name: 'TotemPops', cat: 'RENDER', desc: 'Counts totems popped by each player', s: [
+      B('Chat message', true), B('Count over head', true), B('Flash', true)] },
+    { name: 'ItemTags', cat: 'RENDER', desc: 'Name and count over items on the ground', s: [
+      N('Range', 16, 4, 48, 2, ' blocks'), N('Size', 1, 0.5, 2, 0.1, 'x'), B('Merge piles', true), B('Rarity colour', true)] },
+    { name: 'CameraTweaks', cat: 'RENDER', desc: 'Third-person camera distance and smooth view switch', s: [
+      N('Distance', 4, 1, 12, 0.5, ' blocks'), B('Smooth switch', true)] },
     { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
       M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
     { name: 'Keystrokes', cat: 'HUD', desc: 'Shows the keys and mouse buttons you press, with CPS', s: [
       B('Mouse buttons', true), B('CPS', true), B('Space bar', true)] },
+    { name: 'Cooldowns', cat: 'HUD', desc: 'Item cooldowns: pearl, chorus, shield and more', s: [] },
+    { name: 'SessionInfo', cat: 'HUD', desc: 'Play time, kills and deaths this session', s: [
+      B('Play time', true), B('Kills', true), B('Deaths', true), B('Count mobs', false)] },
     { name: 'ItemCounter', cat: 'HUD', desc: 'Counts totems, apples, pearls and more', s: [
       M('Layout', 'Row', ['Row', 'Column']), B('Hide empty', true), B('Totems', true), B('Golden apples', true),
       B('Enchanted apples', true), B('Ender pearls', true), B('Arrows', true), B('End crystals', false),
