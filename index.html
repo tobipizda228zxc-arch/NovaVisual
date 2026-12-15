@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nova Visual — мод для Minecraft 1.21.11 (Fabric)</title>
-<meta name="description" content="Nova Visual — клиентский мод для Minecraft 1.21.11 на Fabric. 48 модулей в одном меню. Бесплатно.">
+<meta name="description" content="Nova Visual — клиентский мод для Minecraft 1.21.11 на Fabric. 54 модуля в одном меню. Бесплатно.">
 <style>
   :root{
     --bg:#000; --fg:#fff; --g1:#0c0c0c; --g2:#141414; --line:#262626; --line2:#3a3a3a;
@@ -201,7 +201,7 @@
   <div class="wrap hero">
     <div>
       <div class="label">Fabric · Minecraft 1.21.11</div>
-      <h1>Один мод.<br><em>Одно меню.</em><br>48 модулей.</h1>
+      <h1>Один мод.<br><em>Одно меню.</em><br>54 модуля.</h1>
       <p class="lead">Клиентский мод с минималистичным меню модулей: визуал, HUD, бой, движение и автоматизация. Включается в один клик, настраивается под себя.</p>
       <div class="actions">
         <a class="btn solid" href="downloads/novavisual-1.0.0.jar" download>
@@ -211,7 +211,7 @@
         <a class="btn" href="#install">Как установить</a>
       </div>
       <div class="facts">
-        <div><b>48</b>модулей</div>
+        <div><b>54</b>модуля</div>
         <div><b>580 КБ</b>размер</div>
         <div><b>MIT</b>бесплатно</div>
       </div>
@@ -248,11 +248,11 @@
         <p>Семь категорий в одном меню. Меню открывается клавишей, её можно сменить в настройках управления.</p>
       </div>
       <div class="tabs" id="tabs">
-        <button class="active" data-f="all">Все<sup>48</sup></button>
+        <button class="active" data-f="all">Все<sup>54</sup></button>
         <button data-f="combat">Combat<sup>3</sup></button>
         <button data-f="movement">Movement<sup>3</sup></button>
-        <button data-f="render">Render<sup>22</sup></button>
-        <button data-f="hud">HUD<sup>8</sup></button>
+        <button data-f="render">Render<sup>27</sup></button>
+        <button data-f="hud">HUD<sup>9</sup></button>
         <button data-f="auto">Auto<sup>6</sup></button>
         <button data-f="player">Player<sup>5</sup></button>
         <button data-f="client">Client<sup>1</sup></button>
@@ -286,6 +286,11 @@
         <div class="mod" data-c="render"><span class="c">Render</span><span class="n">TotemPops</span><span class="d">Считает сбитые тотемы у каждого игрока, золотая вспышка и счётчик над головой</span></div>
         <div class="mod" data-c="render"><span class="c">Render</span><span class="n">ItemTags</span><span class="d">Название и количество над выпавшими предметами, кучки склеиваются</span></div>
         <div class="mod" data-c="render"><span class="c">Render</span><span class="n">CameraTweaks</span><span class="d">Дистанция камеры от третьего лица и плавное переключение вида</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">HealthBars</span><span class="d">Полоска здоровья над мобами, плавно убывает при уроне</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">BreakIndicator</span><span class="d">Кольцо и процент ломания блока вокруг прицела</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">LowHealth</span><span class="d">Красное свечение по краям экрана при низком здоровье, пульсирует как сердце</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">StaticFOV</span><span class="d">Обзор не дёргается от бега, Скорости и Замедления</span></div>
+        <div class="mod" data-c="render"><span class="c">Render</span><span class="n">HitColor</span><span class="d">Свой цвет вспышки при уроне вместо красного</span></div>
         <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">HUD</span><span class="d">Ватермарка, список активных модулей и координаты</span></div>
         <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">TargetHUD</span><span class="d">Карточка здоровья противника</span></div>
         <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">Notifications</span><span class="d">Уведомление, когда модуль переключён биндом</span></div>
@@ -293,6 +298,7 @@
         <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">Keystrokes</span><span class="d">Нажатые клавиши WASD, пробел и кнопки мыши с CPS</span></div>
         <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">Cooldowns</span><span class="d">Перезарядка жемчуга, хоруса, щита и других предметов в секундах</span></div>
         <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">SessionInfo</span><span class="d">Время в игре, убийства, смерти и K/D за сессию</span></div>
+        <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">Clock</span><span class="d">Реальное время и время суток в игре</span></div>
         <div class="mod" data-c="hud"><span class="c">HUD</span><span class="n">ItemCounter</span><span class="d">Сколько у тебя тотемов, яблок, жемчуга и стрел</span></div>
         <div class="mod" data-c="auto"><span class="c">Auto</span><span class="n">AutoEat</span><span class="d">Ест из инвентаря или покупает хлеб на /market</span></div>
         <div class="mod" data-c="auto"><span class="c">Auto</span><span class="n">AutoFarm</span><span class="d">Ферма свёклы: растит, собирает, сажает заново</span></div>

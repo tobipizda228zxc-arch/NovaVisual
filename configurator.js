@@ -96,6 +96,16 @@
       N('Range', 16, 4, 48, 2, ' blocks'), N('Size', 1, 0.5, 2, 0.1, 'x'), B('Merge piles', true), B('Rarity colour', true)] },
     { name: 'CameraTweaks', cat: 'RENDER', desc: 'Third-person camera distance and smooth view switch', s: [
       N('Distance', 4, 1, 12, 0.5, ' blocks'), B('Smooth switch', true)] },
+    { name: 'HealthBars', cat: 'RENDER', desc: 'Health bars over creatures', s: [
+      N('Range', 24, 6, 64, 2, ' blocks'), N('Size', 1, 0.5, 2, 0.1, 'x'), B('Only damaged', true), B('Players', false)] },
+    { name: 'BreakIndicator', cat: 'RENDER', desc: 'Block breaking progress around the crosshair', s: [
+      M('Mode', 'Both', ['Ring', 'Percent', 'Both'])] },
+    { name: 'LowHealth', cat: 'RENDER', desc: 'Red glow at the screen edges when health is low', s: [
+      N('Below', 6, 2, 14, 1, ' HP'), N('Intensity', 70, 10, 100, 5, '%'), B('Pulse', true)] },
+    { name: 'StaticFOV', cat: 'RENDER', desc: 'No FOV change from sprint, Speed or Slowness', s: [
+      B('Keep bow zoom', true)] },
+    { name: 'HitColor', cat: 'RENDER', desc: 'Your own colour for the hurt flash', s: [
+      M('Color', 'Accent', ['Accent', 'Purple', 'Cyan', 'Green', 'White', 'Orange', 'Red']), N('Opacity', 70, 10, 100, 5, '%')] },
     { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
       M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
     { name: 'Keystrokes', cat: 'HUD', desc: 'Shows the keys and mouse buttons you press, with CPS', s: [
@@ -103,6 +113,8 @@
     { name: 'Cooldowns', cat: 'HUD', desc: 'Item cooldowns: pearl, chorus, shield and more', s: [] },
     { name: 'SessionInfo', cat: 'HUD', desc: 'Play time, kills and deaths this session', s: [
       B('Play time', true), B('Kills', true), B('Deaths', true), B('Count mobs', false)] },
+    { name: 'Clock', cat: 'HUD', desc: 'Real time and in-game time of day', s: [
+      B('Real time', true), B('Seconds', false), B('Game time', true)] },
     { name: 'ItemCounter', cat: 'HUD', desc: 'Counts totems, apples, pearls and more', s: [
       M('Layout', 'Row', ['Row', 'Column']), B('Hide empty', true), B('Totems', true), B('Golden apples', true),
       B('Enchanted apples', true), B('Ender pearls', true), B('Arrows', true), B('End crystals', false),
