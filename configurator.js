@@ -215,14 +215,14 @@
     root.innerHTML = '';
     const head = h('div', 'nv-head');
     head.append(h('i', 'nv-logo'), h('span', 'nv-title', 'Nova Visual'), h('span', 'nv-ver', '1.21.11'), h('span', 'sp'));
-    const cos = h('button', 'nv-pill', 'Cosmetics'), hud = h('button', 'nv-pill', 'Edit HUD');
-    cos.onclick = hud.onclick = () => toast('Эта часть настраивается в игре');
+    const hud = h('button', 'nv-pill', 'Edit HUD');
+    hud.onclick = () => toast('Эта часть настраивается в игре');
     const sf = h('label', 'nv-pill nv-search'), inp = h('input');
     inp.placeholder = 'Search'; inp.value = search;
     inp.oninput = () => { const was = !!search; search = inp.value; renderMain(was !== !!search); renderSide(); };
     sf.oncontextmenu = e => { e.preventDefault(); inp.value = search = ''; renderMain(); renderSide(); };
     sf.append(inp);
-    head.append(cos, hud, sf);
+    head.append(hud, sf);
 
     const side = h('div', 'nv-side'); side.id = 'nvSide';
     const main = h('div', 'nv-main');
