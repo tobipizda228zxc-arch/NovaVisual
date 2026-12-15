@@ -124,6 +124,8 @@
       B('Beam', true), N('Label size', 1, 0.5, 2, 0.1, 'x')] },
     { name: 'ProjectileTrails', cat: 'RENDER', desc: 'Glowing streak behind arrows and pearls', s: [
       M('Color', 'Accent', ['Accent', 'Rainbow', 'White']), N('Length', 1.2, 0.3, 3, 0.1, 's'), N('Width', 1, 0.5, 3, 0.1, 'x'), B('Only mine', false)] },
+    { name: 'BlockEffects', cat: 'RENDER', desc: 'Animation when you place or break blocks', s: [
+      B('On break', true), B('On place', true), M('Color', 'Accent', ['Accent', 'Rainbow', 'White'])] },
     { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
       M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
     { name: 'Keystrokes', cat: 'HUD', desc: 'Shows the keys and mouse buttons you press, with CPS', s: [
@@ -149,6 +151,7 @@
     { name: 'Paperdoll', cat: 'HUD', desc: 'Small live model of your character', s: [
       N('Size', 30, 16, 60, 2), B('Background', true), B('Only when moving', false)] },
     { name: 'ComboCounter', cat: 'HUD', desc: 'Combo of hits in a row and your reach', s: [B('Combo', true), B('Reach', true)] },
+    { name: 'ElytraHUD', cat: 'HUD', desc: 'Speed, height and elytra durability while gliding', s: [] },
     { name: 'ItemCounter', cat: 'HUD', desc: 'Counts totems, apples, pearls and more', s: [
       M('Layout', 'Row', ['Row', 'Column']), B('Hide empty', true), B('Totems', true), B('Golden apples', true),
       B('Enchanted apples', true), B('Ender pearls', true), B('Arrows', true), B('End crystals', false),
