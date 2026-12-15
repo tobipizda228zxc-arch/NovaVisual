@@ -68,8 +68,29 @@
     { name: 'FPS Boost', cat: 'RENDER', desc: "Skips entities you can't see and cuts particles", s: [
       B('Hide behind walls', true), N('Entity distance', 64, 16, 128, 8, ' blocks'), B('Always draw players', true),
       N('Particles', 100, 10, 100, 10, '%')] },
+    { name: 'Crosshair', cat: 'RENDER', desc: 'Your own crosshair: shape, gap, colour, hit marker', s: [
+      M('Style', 'Cross', ['Cross', 'Cross + dot', 'Dot', 'Circle', 'T']),
+      N('Length', 4, 1, 10, 0.5, '', v => v.Style !== 'Dot' && v.Style !== 'Circle'), N('Gap', 2, 0, 8, 0.5, '', v => v.Style !== 'Dot'),
+      N('Thickness', 1, 0.5, 3, 0.5), M('Color', 'White', ['White', 'Accent', 'Green', 'Red', 'Cyan', 'Yellow']),
+      B('Outline', true), B('Dynamic', true), B('Hit marker', true), B('Attack cooldown', true)] },
+    { name: 'BlockOutline', cat: 'RENDER', desc: 'Coloured outline and fill on the block you look at', s: [
+      M('Mode', 'Both', ['Outline', 'Fill', 'Both']), M('Color', 'Accent', ['Accent', 'Rainbow', 'White']),
+      N('Width', 2, 0.5, 5, 0.5, 'px', v => v.Mode !== 'Fill'), N('Fill', 20, 5, 70, 5, '%', v => v.Mode !== 'Outline'), B('Smooth', true)] },
+    { name: 'JumpCircles', cat: 'RENDER', desc: 'Glowing rings on the ground when you jump', s: [
+      M('Color', 'Accent', ['Accent', 'Rainbow', 'White']), N('Size', 1.2, 0.5, 3, 0.1, 'x'), N('Duration', 0.9, 0.3, 2, 0.1, 's'),
+      B('On landing', false), B('Other players', false)] },
+    { name: 'Trails', cat: 'RENDER', desc: 'Glowing ribbon behind moving players', s: [
+      M('Color', 'Accent', ['Accent', 'Rainbow', 'White']), M('Shape', 'Ribbon', ['Ribbon', 'Line']),
+      N('Height', 0.8, 0.1, 2, 0.1, ' blocks', is('Shape', 'Ribbon')), N('Length', 1, 0.2, 3, 0.1, 's'), B('Self', true), B('Other players', false)] },
+    { name: 'DamageNumbers', cat: 'RENDER', desc: 'Damage pops up as numbers over the hit creature', s: [
+      N('Size', 1, 0.5, 2.5, 0.1, 'x'), N('Duration', 1, 0.4, 3, 0.1, 's'), B('Healing', false), B('Self', false)] },
+    { name: 'TimeChanger', cat: 'RENDER', desc: 'Your own time of day: sunset, night or any hour', s: [
+      M('Time', 'Sunset', ['Morning', 'Day', 'Sunset', 'Night', 'Custom']), N('Hour', 18, 0, 24, 0.25, 'h', is('Time', 'Custom')),
+      N('Cycle speed', 0, 0, 20, 1, 'x')] },
     { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
       M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
+    { name: 'Keystrokes', cat: 'HUD', desc: 'Shows the keys and mouse buttons you press, with CPS', s: [
+      B('Mouse buttons', true), B('CPS', true), B('Space bar', true)] },
     { name: 'ItemCounter', cat: 'HUD', desc: 'Counts totems, apples, pearls and more', s: [
       M('Layout', 'Row', ['Row', 'Column']), B('Hide empty', true), B('Totems', true), B('Golden apples', true),
       B('Enchanted apples', true), B('Ender pearls', true), B('Arrows', true), B('End crystals', false),
