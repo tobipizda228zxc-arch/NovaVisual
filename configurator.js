@@ -61,6 +61,19 @@
       B('Instant break', true), B('Static (no spin/bob)', false), B('Hide base', false), B('Hide beam', false),
       N('Size', 1, 0.2, 2, 0.05, 'x')] },
     { name: 'MotionBlur', cat: 'RENDER', desc: 'Blurs the sides of the screen when you turn the camera', s: [N('Strength', 0.6, 0.1, 1.5, 0.05), N('Samples', 12, 4, 24, 1)] },
+    { name: 'Nametags', cat: 'RENDER', desc: 'Bigger player nicknames with health and ping', s: [
+      N('Scale', 1.4, 1, 3, 0.1, 'x'), B('Health', true), B('Absorption', true, on('Health')), B('Ping', false)] },
+    { name: 'Freelook', cat: 'RENDER', desc: 'Hold a key to look around without turning', s: [
+      K('Key', 342), M('Mode', 'Hold', ['Hold', 'Toggle']), B('Third person', true)] },
+    { name: 'FPS Boost', cat: 'RENDER', desc: "Skips entities you can't see and cuts particles", s: [
+      B('Hide behind walls', true), N('Entity distance', 64, 16, 128, 8, ' blocks'), B('Always draw players', true),
+      N('Particles', 100, 10, 100, 10, '%')] },
+    { name: 'ArmorHUD', cat: 'HUD', desc: 'Armor and held items with durability', s: [
+      M('Layout', 'Row', ['Row', 'Column']), M('Durability', 'Percent', ['Percent', 'Value', 'Bar only']), B('Held items', true)] },
+    { name: 'ItemCounter', cat: 'HUD', desc: 'Counts totems, apples, pearls and more', s: [
+      M('Layout', 'Row', ['Row', 'Column']), B('Hide empty', true), B('Totems', true), B('Golden apples', true),
+      B('Enchanted apples', true), B('Ender pearls', true), B('Arrows', true), B('End crystals', false),
+      B('Obsidian', false), B('XP bottles', false)] },
     // Misc
     { name: 'AutoRespawn', cat: 'PLAYER', desc: 'Respawns right after death', s: [N('Delay', 0, 0, 3, 0.1, 's')] },
     { name: 'DeathCoords', cat: 'PLAYER', on: true, desc: 'Writes where you died into chat', s: [] },
@@ -111,6 +124,9 @@
     { name: 'ChatFilter', cat: 'PLAYER', desc: 'Hides server ads, stacks repeats, highlights your nick, adds the time', s: [
       B('Hide server ads', true), B('Hide case wins', true), B('Hide duel results', true), B('Stack repeats', true),
       B('Highlight my nick', true), B('Sound on mention', true, on('Highlight my nick')), B('Timestamps', true)] },
+    { name: 'Chat+', cat: 'PLAYER', desc: 'Copy button on chat messages and longer history', s: [B('Copy button', true), B('Long history', true)] },
+    { name: 'AutoGG', cat: 'PLAYER', desc: 'Says gg in chat after a match', s: [
+      M('Message', 'gg', ['gg', 'GG', 'gg wp', 'good game']), N('Delay', 1.5, 0, 5, 0.5, 's')] },
     { name: 'AutoEat', cat: 'AUTO', on: true, desc: 'Eats food from the inventory or buys bread on /market', s: [
       N('Eat below', 14, 4, 19, 1, ' / 20'), B('Buy bread on /market', true),
       N('Bread to buy', 16, 1, 64, 1, '', on('Buy bread on /market')),
