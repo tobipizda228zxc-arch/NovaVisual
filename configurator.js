@@ -57,6 +57,11 @@
     { name: 'Predictions', cat: 'RENDER', desc: 'Trajectory and landing spot of what you throw or shoot', s: [
       B('Through walls', false), B('Landing marker', true)] },
     { name: 'ItemPhysics', cat: 'RENDER', desc: 'Dropped items lie flat on the ground instead of spinning', s: [B('Blocks stand still', true)] },
+    { name: 'CrystalAura', cat: 'COMBAT', desc: 'Places and breaks end crystals at targets (HvH)', s: [
+      M('Targets', 'Players', ['Players', 'All']), N('Target range', 10, 4, 16, 0.5, ' blocks'), N('Place range', 4.5, 2, 6, 0.1, ' blocks'),
+      N('Break range', 4.5, 2, 6, 0.1, ' blocks'), B('Place', true), B('Break', true), N('Place delay', 1, 0, 10, 1, ' ticks'),
+      N('Break delay', 1, 0, 10, 1, ' ticks'), N('Min damage', 6, 0, 20, 0.5), N('Max self damage', 8, 0, 20, 0.5),
+      B('Anti suicide', true), B('Auto switch', true), B('Render', true)] },
     { name: 'CrystalOptimizer', cat: 'COMBAT', desc: 'Crystals vanish instantly when you hit them', s: [
       B('Instant break', true), B('Static (no spin/bob)', false), B('Hide base', false), B('Hide beam', false),
       N('Size', 1, 0.2, 2, 0.05, 'x')] },
