@@ -142,6 +142,10 @@
       N('Below', 10, 2, 40, 1, '%'), B('Hand items', true)] },
     { name: 'LookAt', cat: 'HUD', desc: 'Shows the block or creature you are looking at', s: [
       B('Blocks', true), B('Creatures', true), B('Position', false)] },
+    { name: 'SmoothHotbar', cat: 'HUD', desc: 'Selected slot frame glides smoothly', s: [B('Glow', true)] },
+    { name: 'Saturation', cat: 'HUD', desc: 'Hidden saturation over the hunger bar', s: [B('Number', true)] },
+    { name: 'Paperdoll', cat: 'HUD', desc: 'Small live model of your character', s: [
+      N('Size', 30, 16, 60, 2), B('Background', true), B('Only when moving', false)] },
     { name: 'ItemCounter', cat: 'HUD', desc: 'Counts totems, apples, pearls and more', s: [
       M('Layout', 'Row', ['Row', 'Column']), B('Hide empty', true), B('Totems', true), B('Golden apples', true),
       B('Enchanted apples', true), B('Ender pearls', true), B('Arrows', true), B('End crystals', false),
